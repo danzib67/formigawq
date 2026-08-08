@@ -1,0 +1,392 @@
+/* =========================================
+   FORMIGAWQ — NOVA PROXY
+   Visual futurista, tecnológico e premium
+   ========================================= */
+
+:root {
+  --bg: #060308;
+  --purple: #8B5CF6;
+  --purple-2: #A855F7;
+  --white: #FFFFFF;
+  --card-bg: #0b0710;
+  --card-border: rgba(168, 85, 247, 0.45);
+  --grid-line: rgba(139, 92, 246, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139, 92, 246, 0.14), transparent 70%);
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ===== Grid de fundo ===== */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 20%, transparent 85%);
+  opacity: 0.9;
+}
+
+/* ===== Orbs de glow ===== */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.25;
+  background: radial-gradient(circle at 30% 30%, var(--purple-2), transparent 70%);
+  animation: float 13s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 280px;
+  height: 280px;
+  top: -90px;
+  left: -70px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -110px;
+  right: -90px;
+  background: radial-gradient(circle at 60% 40%, var(--purple), transparent 70%);
+  animation-delay: 3.5s;
+}
+
+.orb-3 {
+  width: 220px;
+  height: 220px;
+  top: 38%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.15;
+  animation-delay: 7s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(16px, -22px) scale(1.05); }
+}
+
+/* ===== Topo ===== */
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px 8px;
+}
+
+.logo-icon {
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8));
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
+}
+
+/* ===== Conteúdo principal ===== */
+.main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+}
+
+/* ===== Card ===== */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), rgba(0,0,0,0) 55%), var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 26px;
+  padding: 44px 30px;
+  text-align: center;
+  box-shadow:
+    0 0 28px rgba(139, 92, 246, 0.25),
+    0 0 70px rgba(139, 92, 246, 0.08),
+    inset 0 0 45px rgba(139, 92, 246, 0.04);
+  animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, glowPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 28px rgba(139, 92, 246, 0.25),
+      0 0 70px rgba(139, 92, 246, 0.08),
+      inset 0 0 45px rgba(139, 92, 246, 0.04);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(168, 85, 247, 0.4),
+      0 0 90px rgba(139, 92, 246, 0.14),
+      inset 0 0 55px rgba(139, 92, 246, 0.07);
+  }
+}
+
+/* ===== Detalhes geométricos nos cantos ===== */
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--purple-2);
+  opacity: 0.7;
+  filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.6));
+}
+
+.corner-tl {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 26px;
+}
+
+.corner-tr {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 26px;
+}
+
+.corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 26px;
+}
+
+.corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 26px;
+}
+
+/* ===== Textos do card ===== */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--purple-2);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  color: var(--white);
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+  margin-bottom: 34px;
+}
+
+/* ===== Botões ===== */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  color: var(--white);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease, background 0.25s ease;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Botão 1 — primário (download) */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--purple-2));
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.65);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15), 0 0 28px rgba(168, 85, 247, 0.75);
+}
+
+/* Botão 2 — secundário (chat) */
+.btn-secondary {
+  background: #000000;
+  border: 1.5px solid var(--purple-2);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
+}
+
+.btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25), 0 0 22px rgba(168, 85, 247, 0.5);
+}
+
+/* ===== Rodapé ===== */
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 18px 16px 26px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
+}
+
+/* ===== Responsivo / iPhone ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 36px 22px;
+    border-radius: 22px;
+  }
+
+  .corner-tl,
+  .corner-tr { border-radius: 0; }
+
+  .corner-tl { border-top-left-radius: 22px; }
+  .corner-tr { border-top-right-radius: 22px; }
+  .corner-bl { border-bottom-left-radius: 22px; }
+  .corner-br { border-bottom-right-radius: 22px; }
+
+  .card-title {
+    font-size: 23px;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  .btn {
+    padding: 15px 14px;
+    font-size: 14px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  .card-title {
+    font-size: 20px;
+  }
+
+  .btn span {
+    white-space: normal;
+  }
+}
+
+/* ===== Telas grandes ===== */
+@media (min-width: 900px) {
+  .card {
+    max-width: 480px;
+    padding: 52px 40px;
+  }
+
+  .card-title {
+    font-size: 32px;
+  }
+}
+
+/* ===== Acessibilidade: reduzir movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .card {
+    animation: none !important;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
